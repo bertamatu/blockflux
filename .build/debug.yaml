@@ -1,0 +1,81 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "GyroCube-arm64-apple-macosx26.0-debug.exe": ["<GyroCube-arm64-apple-macosx26.0-debug.exe>"]
+  "GyroCube-arm64-apple-macosx26.0-debug.module": ["<GyroCube-arm64-apple-macosx26.0-debug.module>"]
+  "PackageStructure": ["<PackageStructure>"]
+  "main": ["<GyroCube-arm64-apple-macosx26.0-debug.exe>","<GyroCube-arm64-apple-macosx26.0-debug.module>"]
+  "test": ["<GyroCube-arm64-apple-macosx26.0-debug.exe>","<GyroCube-arm64-apple-macosx26.0-debug.module>"]
+default: "main"
+nodes:
+  "/Users/berta/Documents/Projects/iOS/puzzle/Sources/GyroCube/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube":
+    is-mutated: true
+commands:
+  "/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube-entitlement.plist":
+    tool: write-auxiliary-file
+    inputs: ["<entitlement-plist>","<com.apple.security.get-task-allow>"]
+    outputs: ["/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube-entitlement.plist"]
+    description: "Write auxiliary file /Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube-entitlement.plist"
+
+  "/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/berta/Documents/Projects/iOS/puzzle/Sources/GyroCube/GyroCube.swift"]
+    outputs: ["/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/sources"]
+    description: "Write auxiliary file /Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/sources"
+
+  "/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/GyroCube.swift.o"]
+    outputs: ["/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.product/Objects.LinkFileList"
+
+  "/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"]
+    outputs: ["/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+
+  "<GyroCube-arm64-apple-macosx26.0-debug.exe>":
+    tool: phony
+    inputs: ["<GyroCube-arm64-apple-macosx26.0-debug.exe-CodeSigning>"]
+    outputs: ["<GyroCube-arm64-apple-macosx26.0-debug.exe>"]
+
+  "<GyroCube-arm64-apple-macosx26.0-debug.module>":
+    tool: phony
+    inputs: ["/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/GyroCube.swift.o","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/Modules/GyroCube.swiftmodule"]
+    outputs: ["<GyroCube-arm64-apple-macosx26.0-debug.module>"]
+
+  "C.GyroCube-arm64-apple-macosx26.0-debug.exe":
+    tool: shell
+    inputs: ["/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/GyroCube.swift.o","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.product/Objects.LinkFileList"]
+    outputs: ["/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube"]
+    description: "Linking /Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-L","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug","-o","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube","-module-name","GyroCube","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-alias","-Xlinker","_GyroCube_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.product/Objects.LinkFileList","-Xlinker","-rpath","-Xlinker","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.5/macosx","-Xlinker","-rpath","-Xlinker","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx","-target","arm64-apple-macosx10.13","-Xlinker","-add_ast_path","-Xlinker","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/Modules/GyroCube.swiftmodule","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g"]
+
+  "C.GyroCube-arm64-apple-macosx26.0-debug.exe-entitlements":
+    tool: shell
+    inputs: ["/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube-entitlement.plist"]
+    outputs: ["<GyroCube-arm64-apple-macosx26.0-debug.exe-CodeSigning>"]
+    description: "Applying debug entitlements to /Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube"
+    args: ["codesign","--force","--sign","-","--entitlements","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube-entitlement.plist","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube"]
+
+  "C.GyroCube-arm64-apple-macosx26.0-debug.module":
+    tool: shell
+    inputs: ["/Users/berta/Documents/Projects/iOS/puzzle/Sources/GyroCube/GyroCube.swift","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/sources"]
+    outputs: ["/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/GyroCube.swift.o","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/Modules/GyroCube.swiftmodule"]
+    description: "Compiling Swift Module 'GyroCube' (1 sources)"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-module-name","GyroCube","-emit-dependencies","-emit-module","-emit-module-path","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/Modules/GyroCube.swiftmodule","-output-file-map","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/output-file-map.json","-incremental","-c","@/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/sources","-I","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx10.13","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-j14","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","GyroCube_main","-parse-as-library","-color-diagnostics","-swift-version","6","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g","-Xcc","-isysroot","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-Xcc","-fPIC","-Xcc","-g","-package-name","puzzle"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/berta/Documents/Projects/iOS/puzzle/Sources/GyroCube/","/Users/berta/Documents/Projects/iOS/puzzle/Package.swift","/Users/berta/Documents/Projects/iOS/puzzle/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+

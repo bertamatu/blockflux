@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/master.swiftdeps"
+  },
+  "/Users/berta/Documents/Projects/iOS/puzzle/Sources/GyroCube/GyroCube.swift": {
+    "dependencies": "/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/GyroCube.d",
+    "object": "/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/GyroCube.swift.o",
+    "swiftmodule": "/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/GyroCube~partial.swiftmodule",
+    "swift-dependencies": "/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/GyroCube.swiftdeps",
+    "diagnostics": "/Users/berta/Documents/Projects/iOS/puzzle/.build/arm64-apple-macosx/debug/GyroCube.build/GyroCube.dia"
+  }
+}
